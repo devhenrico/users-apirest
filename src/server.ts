@@ -25,15 +25,6 @@ app.register(fastifyCors, { origin: "*" });
 app.setValidatorCompiler(validatorCompiler);
 app.setSerializerCompiler(serializerCompiler);
 
-// Health check endpoint
-app.get('/health', async (request, reply) => {
-  return reply.code(200).send({ 
-    status: 'ok', 
-    timestamp: new Date().toISOString(),
-    uptime: process.uptime()
-  });
-});
-
 app.register(userRoutes, { prefix: "/users" });
 
 const start = async () => {
